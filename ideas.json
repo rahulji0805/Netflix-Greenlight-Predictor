@@ -1,0 +1,4 @@
+[
+  {"name": "Dead Dial", "type": "SHOW", "genres": ["documentation", "crime"], "runtime": 45, "seasons": 1, "production_countries": ["IN"], "age_certification": "TV-MA", "cast_size": 8, "star_power": 1, "director_exp": 1},
+  {"name": "Back Bench Coaching", "type": "MOVIE", "genres": ["comedy", "drama"], "runtime": 125, "seasons": 0, "production_countries": ["IN"], "age_certification": "PG-13", "cast_size": 22, "star_power": 5, "director_exp": 3}
+]

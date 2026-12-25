@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Greenlight Predictor</title>
+<meta name="claude:search" content="An interactive 3D stage where a hanging signal lamp turns red, amber or green for a show idea. Pick genre, runtime, country, cast and rating, and a LightGBM model in the browser gives a hit probability, a predicted IMDb score and the reasons. Scrolling opens a 3D chart of the catalogue and the model's honesty checks.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Will a show reach IMDb 7.0+? A model that answers before release, on a 3D stage.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="stage" aria-hidden="true"></canvas>
+<div id="labels" aria-hidden="true"></div>
+
+<p id="demo" hidden>Demo data: every number here is made up until the model is trained on the real dataset.</p>
+
+<header>
+  <strong>Greenlight Predictor</strong>
+  <nav><a href="#desk">Pitch</a><a href="#catalogue">Catalogue</a><a href="#checks">Checks</a></nav>
+</header>
+
+<main>
+  <section id="intro">
+    <h1>Will it get the green light?</h1>
+    <p>Pitch a show or film. A model that sees only what is known before release tells you its chance of reaching IMDb 7.0.</p>
+    <a class="button" href="#desk">Pitch an idea</a>
+  </section>
+
+  <section id="desk">
+    <form id="form" aria-label="Your idea">
+      <fieldset class="switch"><legend>Format</legend>
+        <label><input type="radio" name="type" value="SHOW" checked><span>Show</span></label>
+        <label><input type="radio" name="type" value="MOVIE"><span>Film</span></label>
+      </fieldset>
+      <fieldset class="chips"><legend>Genres</legend><div id="genres"></div></fieldset>
+      <div class="pair">
+        <label class="range"><span>Episode length <output id="runtime-o"></output></span><input type="range" id="runtime" min="5" max="120" value="45"></label>
+        <label class="range" id="seasons-row"><span>Seasons <output id="seasons-o"></output></span><input type="range" id="seasons" min="1" max="10" value="1"></label>
+        <label class="range"><span>Cast size <output id="cast-o"></output></span><input type="range" id="cast" min="0" max="80" value="12"></label>
+        <label><span>Age rating</span><select id="rating"></select></label>
+      </div>
+      <fieldset class="chips"><legend>Produced in</legend><div>
+        <label><input type="checkbox" name="country" value="IN" checked><span>India</span></label>
+        <label><input type="checkbox" name="country" value="US"><span>United States</span></label>
+        <label><input type="checkbox" name="country" value="XX"><span>Elsewhere</span></label>
+      </div></fieldset>
+      <fieldset class="switch"><legend>Lead cast</legend>
+        <label><input type="radio" name="stars" value="0" checked><span>Newcomers</span></label>
+        <label><input type="radio" name="stars" value="1"><span>Familiar</span></label>
+        <label><input type="radio" name="stars" value="2"><span>Regulars</span></label>
+      </fieldset>
+      <fieldset class="switch"><legend>Director's titles in the catalogue</legend>
+        <label><input type="radio" name="director" value="1" checked><span>First</span></label>
+        <label><input type="radio" name="director" value="3"><span>Three</span></label>
+        <label><input type="radio" name="director" value="6"><span>Six</span></label>
+      </fieldset>
+      <a id="mini" href="#desk"><b></b><span></span></a>
+    </form>
+    <div id="verdict">
+      <div id="call" aria-live="polite"><b id="word"></b><span id="note"></span></div>
+      <dl><div><dt>Chance of a hit</dt><dd id="chance"></dd></div><div><dt>Predicted IMDb</dt><dd id="imdb"></dd></div></dl>
+      <h2>What moved the light</h2>
+      <ul id="why"></ul>
+    </div>
+  </section>
+
+  <section id="catalogue">
+    <h2>Every dot is a title</h2>
+    <p id="cat-text"></p>
+  </section>
+
+  <section id="checks">
+    <h2>Can you trust the light?</h2>
+    <p class="lead">The same model, tested under different conditions. AUC of 0.5 is a coin toss and 1.0 is perfect.</p>
+    <ul id="tests"></ul>
+    <div class="notes">
+      <p id="versus"></p>
+      <p>IMDb score is not viewership. Script, budget and marketing are not in the data, so use this as one opinion in the room.</p>
+    </div>
+    <footer>By Rahul Bhukal. Built for Road to Internfair, UDGAM'27. Data: Netflix TV Shows and Movies on Kaggle, collected from JustWatch in July 2022. Not affiliated with Netflix.</footer>
+  </section>
+</main>
+<noscript>This page needs JavaScript to run the model.</noscript>
+<script type="module" src="main.js"></script>
+</body>
+</html>
